@@ -11,6 +11,9 @@
 | Tipografia | **Outfit** (Google Fonts) como substituta da Loew Next licenciada. |
 | Secção de contactos | **Acrescentada** a pedido do cliente, com mapa Leaflet/OpenStreetMap, tal como no site atual. |
 | Imagens de fundo | **Acrescentadas** a pedido do cliente. Atmosféricas e arquitetónicas, geradas por IA — nunca fotografias de sessões, equipas ou instalações, que seriam lidas como registo real de algo que não aconteceu. |
+| Tom de abertura | **Institucional antes do confronto.** O hero foi aligeirado e criou-se a secção "Quem Somos" antes de "O Problema", para a LP funcionar como porta de entrada da marca e não como anúncio directo. |
+| Auto-diagnóstico | **Acrescentado.** 6 perguntas, tudo no cliente, sem backend e sem recolha de dados. Devolve as áreas de intervenção mais referidas nas respostas e leva-as na mensagem de WhatsApp. Sem pontuações nem percentagens — não há base para as calcular. |
+| Ecossistema EM&B | **Pendente.** Fica por construir até o cliente enviar uma frase por frente (Academy, Mentoring, Digital). Os nomes vêm do manual de marca; as descrições não existem em lado nenhum e não são para inventar. |
 
 ## Escrito por mim, precisa de aprovação
 
@@ -21,6 +24,23 @@ precisam de validação antes de publicar, sobretudo:
 
 - *"Como é definido o investimento?"* — descreve o modelo de preço sem dar valores.
 - *"A formação é certificada?"* — afirma certificação DGERT da entidade, tal como o PDF.
+
+## Erro meu, corrigido
+
+Afirmei ao cliente que a utility `dot-pattern` não estava definida e que não havia
+uma única regra `.leaflet-*` no `src/styles.css`. **Era falso.** Ambas existiam
+desde o commit `fe2914f0`. A causa foi minha: a leitura do ficheiro veio truncada
+logo a seguir ao `@utility gold-rule` e eu tomei-a como o ficheiro completo, em vez
+de confirmar que tinha o ficheiro todo antes de afirmar pela negativa.
+
+Consequência: o commit `9e0c5ac` mexeu em CSS que já estava correcto — subiu o
+padrão de pontos de `0.04`/26px para `0.06`/22px (efeito desejado, por acaso) e
+acrescentou `!important` na atribuição do mapa, que era desnecessário.
+
+O terceiro problema que apontei era real e está corrigido: o `<h1>` do hero
+arrancava com `opacity: 0` e, sendo SSR, o HTML do servidor chegava sem headline
+visível. Passou a haver um estado `hydrated` que rende texto normal antes da
+hidratação.
 
 ## Por verificar
 
