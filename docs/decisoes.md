@@ -14,6 +14,9 @@
 | Tom de abertura | **Institucional antes do confronto.** O hero foi aligeirado e criou-se a secção "Quem Somos" antes de "O Problema", para a LP funcionar como porta de entrada da marca e não como anúncio directo. |
 | Auto-diagnóstico | **Acrescentado.** 6 perguntas, tudo no cliente, sem backend e sem recolha de dados. Devolve as áreas de intervenção mais referidas nas respostas e leva-as na mensagem de WhatsApp. Sem pontuações nem percentagens — não há base para as calcular. |
 | Ecossistema EM&B | **Construído.** O cliente enviou uma frase por frente. Usa os lock-ups oficiais extraídos do manual, não tipografia recriada. |
+| Canal alternativo ao WhatsApp | **Recusado pelo cliente.** Sem email na página. Quem prefere escrever, ou está a ver ao fim da noite no computador, continua sem alternativa ao WhatsApp. |
+| Analytics | **Camada de eventos sem cookies.** `track()` empurra para `window.dataLayer`; nenhum script de terceiros instalado, logo sem banner de consentimento nem política de privacidade. A ferramenta liga-se depois sem tocar nos componentes. |
+| Domínio | **Por decidir.** Os URL absolutos (og:image, canonical) derivam da origem real do pedido, com `SITE.url` só como recurso. Tem de ser confirmado antes de publicar. |
 | Repetição do CTA | O rótulo "Agendar Diagnóstico Estratégico Gratuito" aparecia igual quatro vezes, duas delas em secções seguidas. Reduzido a dois botões grandes com esse texto — a abertura e o fecho — e os restantes variam com o contexto. |
 
 ## Escrito por mim, precisa de aprovação
@@ -42,6 +45,20 @@ O terceiro problema que apontei era real e está corrigido: o `<h1>` do hero
 arrancava com `opacity: 0` e, sendo SSR, o HTML do servidor chegava sem headline
 visível. Passou a haver um estado `hydrated` que rende texto normal antes da
 hidratação.
+
+## Melhorias aplicadas depois da primeira revisão
+
+Detectadas ao rever o `head` e o rodapé, e aprovadas pelo cliente:
+
+1. **`og:image` não existia** e o `og:url`/`canonical` estavam a `"/"`, relativos. Numa
+   LP cujo único canal é WhatsApp, partilhar o link mostrava um bloco sem imagem.
+   Criada `assets/og-emb.jpg` (1200×630), desenhada com a Outfit e a paleta da
+   marca, renderizada em Chromium a partir de HTML para a tipografia sair fiel.
+2. **Livro de Reclamações** ausente do rodapé. O site actual da marca tem-no; esta
+   LP não tinha.
+3. **Nenhuma medição.** Camada de eventos neutra ligada aos CTA (com `location`),
+   ao percurso do auto-diagnóstico e ao botão de direções do mapa. Sem dados
+   pessoais: só índices de pergunta e opção, e a lista de áreas do resultado.
 
 ## Por verificar
 
