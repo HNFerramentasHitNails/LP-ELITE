@@ -13,7 +13,8 @@
 | Imagens de fundo | **Acrescentadas** a pedido do cliente. Atmosféricas e arquitetónicas, geradas por IA — nunca fotografias de sessões, equipas ou instalações, que seriam lidas como registo real de algo que não aconteceu. |
 | Tom de abertura | **Institucional antes do confronto.** O hero foi aligeirado e criou-se a secção "Quem Somos" antes de "O Problema", para a LP funcionar como porta de entrada da marca e não como anúncio directo. |
 | Auto-diagnóstico | **Acrescentado.** 6 perguntas, tudo no cliente, sem backend e sem recolha de dados. Devolve as áreas de intervenção mais referidas nas respostas e leva-as na mensagem de WhatsApp. Sem pontuações nem percentagens — não há base para as calcular. |
-| Ecossistema EM&B | **Pendente.** Fica por construir até o cliente enviar uma frase por frente (Academy, Mentoring, Digital). Os nomes vêm do manual de marca; as descrições não existem em lado nenhum e não são para inventar. |
+| Ecossistema EM&B | **Construído.** O cliente enviou uma frase por frente. Usa os lock-ups oficiais extraídos do manual, não tipografia recriada. |
+| Repetição do CTA | O rótulo "Agendar Diagnóstico Estratégico Gratuito" aparecia igual quatro vezes, duas delas em secções seguidas. Reduzido a dois botões grandes com esse texto — a abertura e o fecho — e os restantes variam com o contexto. |
 
 ## Escrito por mim, precisa de aprovação
 

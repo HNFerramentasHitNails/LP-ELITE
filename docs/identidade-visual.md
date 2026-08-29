@@ -56,5 +56,22 @@ gradiente, que nenhuma fonte reproduz.
 ## Sub-marcas
 
 O manual (páginas 3 e 4) define três lock-ups com descritor por baixo do
-lettering: **DIGITAL**, **ACADEMY** e **MENTORING**. Nenhum é usado nesta LP —
-o programa de desenvolvimento de equipas corre sob a marca-mãe.
+lettering: **DIGITAL**, **ACADEMY** e **MENTORING**. Foram extraídos da página 3
+do PDF a 400 dpi, recortados dentro do painel navy e convertidos para fundo
+transparente, para uso sobre fundos escuros:
+
+- `assets/lockup-academy.png` (1200×547)
+- `assets/lockup-mentoring.png` (1200×547)
+- `assets/lockup-digital.png` (1200×547)
+
+São usados na secção "O Ecossistema" da LP, com estas descrições **fornecidas
+pelo cliente** — não são inferidas nem inventadas:
+
+| Frente | Descrição |
+|---|---|
+| ACADEMY | Formação certificada para empresas e profissionais |
+| MENTORING | Acompanhamento estratégico personalizado |
+| DIGITAL | Presença e crescimento online |
+
+O programa de desenvolvimento de equipas, que é o objecto desta LP, corre sob a
+marca-mãe.
