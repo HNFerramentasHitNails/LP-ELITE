@@ -13,7 +13,7 @@
 | Imagens de fundo | **Acrescentadas** a pedido do cliente. Atmosféricas e arquitetónicas, geradas por IA — nunca fotografias de sessões, equipas ou instalações, que seriam lidas como registo real de algo que não aconteceu. |
 | Tom de abertura | **Institucional antes do confronto.** O hero foi aligeirado e criou-se a secção "Quem Somos" antes de "O Problema", para a LP funcionar como porta de entrada da marca e não como anúncio directo. |
 | Auto-diagnóstico | **Acrescentado.** 6 perguntas, tudo no cliente, sem backend e sem recolha de dados. Devolve as áreas de intervenção mais referidas nas respostas e leva-as na mensagem de WhatsApp. Sem pontuações nem percentagens — não há base para as calcular. |
-| Ecossistema EM&B | **Construído.** O cliente enviou uma frase por frente. Usa os lock-ups oficiais extraídos do manual, não tipografia recriada. |
+| Ecossistema EM&B | **Construído e depois removido**, por decisão do cliente. Os lock-ups extraídos do manual ficam em `assets/`, com as descrições fornecidas registadas em `identidade-visual.md`, caso a secção volte a fazer sentido. |
 | Canal alternativo ao WhatsApp | **Recusado pelo cliente.** Sem email na página. Quem prefere escrever, ou está a ver ao fim da noite no computador, continua sem alternativa ao WhatsApp. |
 | Analytics | **Camada de eventos sem cookies.** `track()` empurra para `window.dataLayer`; nenhum script de terceiros instalado, logo sem banner de consentimento nem política de privacidade. A ferramenta liga-se depois sem tocar nos componentes. |
 | Domínio | **Por decidir.** Os URL absolutos (og:image, canonical) derivam da origem real do pedido, com `SITE.url` só como recurso. Tem de ser confirmado antes de publicar. |
@@ -59,6 +59,25 @@ Detectadas ao rever o `head` e o rodapé, e aprovadas pelo cliente:
 3. **Nenhuma medição.** Camada de eventos neutra ligada aos CTA (com `location`),
    ao percurso do auto-diagnóstico e ao botão de direções do mapa. Sem dados
    pessoais: só índices de pergunta e opção, e a lista de áreas do resultado.
+
+## Peso em mobile
+
+O cliente reportou que a página estava pesada e lenta a abrir em telemóvel, depois
+do lote de animações. Causas identificadas **a ler o código, sem medição** — não
+consegui abrir a pré-visualização nem correr o Lighthouse contra ela:
+
+1. As quatro imagens de fundo servidas a telemóveis em resolução de desktop, a do
+   hero com prioridade, estando a 15–25% de opacidade por baixo de um gradiente.
+2. `Contactos.tsx` fazia `useEffect(() => setMounted(true), [])`, que dispara na
+   hidratação e não quando a secção fica visível — o Leaflet, o CSS dele e os
+   tiles eram pedidos logo no arranque, com o mapa quase no fim da página.
+3. `blur-[140px]` e `blur-[160px]` em círculos de 42rem no hero, no fecho e no
+   auto-diagnóstico. `filter: blur` a esta escala é dos efeitos mais caros para
+   uma GPU de telemóvel.
+4. `backdrop-blur-xl` no header e na barra fixa, a obrigar a recompor a cada scroll.
+
+**Medição a sério fica por fazer.** Enquanto o projeto estiver privado, nem eu nem
+o PageSpeed Insights conseguem chegar à página.
 
 ## Por verificar
 
