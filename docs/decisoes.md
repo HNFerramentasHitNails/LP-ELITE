@@ -76,8 +76,33 @@ consegui abrir a pré-visualização nem correr o Lighthouse contra ela:
    uma GPU de telemóvel.
 4. `backdrop-blur-xl` no header e na barra fixa, a obrigar a recompor a cada scroll.
 
-**Medição a sério fica por fazer.** Enquanto o projeto estiver privado, nem eu nem
-o PageSpeed Insights conseguem chegar à página.
+### Medição, depois de publicar
+
+Com autorização do cliente o projeto foi publicado em
+`https://elite-mind-business-equipas.lovable.app`, o que permitiu medir. Bytes
+transferidos no primeiro carregamento, com User-Agent de telemóvel:
+
+| | Antes | Depois |
+|---|---|---|
+| Total | **320 KB** | **237 KB** |
+| Logótipo | 103 KB (`.png`, 1600×566) | 18,7 KB (`.webp`, 600×212) |
+| JavaScript | ~184 KB | ~184 KB |
+| CSS | 17 KB | 17 KB |
+| Imagens de fundo | 0 (não são pedidas abaixo de 768px) | 0 |
+
+Confirmado no HTML publicado: cada imagem de fundo é um `<picture>` com
+`<source media="(min-width: 768px)">` em WebP e um GIF transparente de 1×1 em
+data URI como recurso — em telemóvel não se transfere imagem de fundo nenhuma.
+As quatro WebP de desktop somam 184 KB.
+
+**Erro meu:** o logótipo que extraí do manual tinha 1600 px de largura e 103 KB,
+e era servido assim a todos os dispositivos para ser desenhado a ~136 px no
+header. Eram 32% de todo o carregamento inicial. Substituído por WebP de 600 px:
+**84,7 KB poupados, 26% do total.**
+
+Falta ainda medir LCP, TBT e CLS — isso precisa do PageSpeed Insights, que o
+cliente vai correr. Os ~184 KB de JavaScript são o que sobra como peso
+dominante, e reduzi-los implica cortar animação.
 
 ## Por verificar
 
