@@ -18,6 +18,7 @@
 | Analytics | **Camada de eventos sem cookies.** `track()` empurra para `window.dataLayer`; nenhum script de terceiros instalado, logo sem banner de consentimento nem política de privacidade. A ferramenta liga-se depois sem tocar nos componentes. |
 | Domínio | **Por decidir.** Os URL absolutos (og:image, canonical) derivam da origem real do pedido, com `SITE.url` só como recurso. Tem de ser confirmado antes de publicar. |
 | Repetição do CTA | O rótulo "Agendar Diagnóstico Estratégico Gratuito" aparecia igual quatro vezes, duas delas em secções seguidas. Reduzido a dois botões grandes com esse texto — a abertura e o fecho — e os restantes variam com o contexto. |
+| Nome do curso de Inteligência Emocional | Passou a **Mentalidade & Performance**. A área chamava-se "Inteligência Emocional e Performance" e vinha de `src/config/areas.ts`, que alimenta o cartão da secção "Áreas de Intervenção" e a faixa marquee. O nome antigo continua visível, mas só no cartão, numa linha pequena — "Antiga Inteligência Emocional". No marquee e no resultado do auto-diagnóstico aparece apenas o nome novo. |
 
 ## Escrito por mim, precisa de aprovação
 
